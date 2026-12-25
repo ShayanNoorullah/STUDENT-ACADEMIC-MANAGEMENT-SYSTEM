@@ -98,6 +98,25 @@ const Login = () => {
                                     </button>
                                 </Link>
                             </form>
+                            {process.env.REACT_APP_DEMO === "true" && (
+                                <div className="demo-signin">
+                                    <span>Demo account</span>
+                                    <code>student@demo.edu</code>
+                                    <code>demo1234</code>
+                                    <button
+                                        type="button"
+                                        className="btn btn-outline-dark btn-block btn-sm"
+                                        onClick={() =>
+                                            onSubmit({
+                                                email: "student@demo.edu",
+                                                password: "demo1234",
+                                            })
+                                        }
+                                    >
+                                        Sign in as the demo student
+                                    </button>
+                                </div>
+                            )}
                             {serverError && serverError === "Unauthorized" && (
                                 <div style={{ color: "red" }}>
                                     <br />

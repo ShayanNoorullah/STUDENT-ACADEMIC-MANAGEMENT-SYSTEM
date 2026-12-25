@@ -7,8 +7,13 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "@devexpress/dx-react-chart-bootstrap4/dist/dx-react-chart-bootstrap4.css";
 import { BrowserRouter as Router } from "react-router-dom";
 import axios from "axios";
+import { installDemo } from "./demo/mock";
 
-axios.defaults.baseURL = "http://localhost:3001";
+if (process.env.REACT_APP_DEMO === "true") {
+    installDemo();
+} else {
+    axios.defaults.baseURL = process.env.REACT_APP_API_URL || "http://localhost:3001";
+}
 // axios.defaults.headers.common["Authorization"] =
 //     "Bearer " + localStorage.getItem("token");
 

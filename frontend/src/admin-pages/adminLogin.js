@@ -24,7 +24,9 @@ const AdminLogin = () => {
                     history.push("/admin/adminDashboard");
                 });
             })
-            .catch((err) => console.log(err));
+            .catch((err) =>
+                alert((err.response && err.response.data) || "Sign-in failed")
+            );
     };
 
     return (
@@ -82,6 +84,25 @@ const AdminLogin = () => {
                                     Login
                                 </button>
                             </form>
+                            {process.env.REACT_APP_DEMO === "true" && (
+                                <div className="demo-signin">
+                                    <span>Demo account</span>
+                                    <code>admin@demo.edu</code>
+                                    <code>demo1234</code>
+                                    <button
+                                        type="button"
+                                        className="btn btn-outline-dark btn-block btn-sm"
+                                        onClick={() =>
+                                            onSubmit({
+                                                email: "admin@demo.edu",
+                                                password: "demo1234",
+                                            })
+                                        }
+                                    >
+                                        Sign in as the demo admin
+                                    </button>
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>

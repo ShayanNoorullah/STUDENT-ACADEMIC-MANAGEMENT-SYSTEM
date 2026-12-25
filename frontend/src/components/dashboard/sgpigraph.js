@@ -48,7 +48,8 @@ export default class Sgpigraph extends React.PureComponent {
         });
 
         const profile = res.data;
-        setSGPI(profile.sgpi);
+        setSGPI(profile.sgpi || []);
+        this.setState({ data: data.map((d) => ({ ...d })) });
     };
 
     render() {
