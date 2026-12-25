@@ -11,9 +11,10 @@ let data = [
 ];
 
 function setCGPA(...arr) {
-  data[0].val = arr[0];
-  data[1].val = 10 - arr[0];
-  //   setData(data);
+  const value = Number(arr[0]) || 0;
+  const scale = value > 4 ? 10 : 4;
+  data[0].val = value;
+  data[1].val = Math.max(scale - value, 0);
 }
 
 export default class Sgpigraph extends React.Component {
@@ -38,6 +39,7 @@ export default class Sgpigraph extends React.Component {
 
     const profile = res.data;
     setCGPA(profile.cgpi);
+    this.setState({ data: data.map((d) => ({ ...d })) });
   };
 
   render() {
@@ -55,7 +57,13 @@ export default class Sgpigraph extends React.Component {
             <Title text="CGPA" />
             <Animation />
           </Chart>
-          <h2 style={{ textAlign: "center" }}>{this.state.data[0].val}</h2>
+          <h2 style={{ textAlign: "center" }}>
+            {Number(this.state.data[0].val).toFixed(2)}
+            <small className="text-muted" style={{ fontSize: "55%" }}>
+              {" "}
+              / {this.state.data[0].val > 4 ? "10" : "4.00"}
+            </small>
+          </h2>
         </Suspense>
       </div>
     );

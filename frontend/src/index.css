@@ -14,7 +14,7 @@ code {
 
 .demo-signin {
     clear: both;
-    margin: 18px 0 10px;
+    margin: 18px 70px 10px;
     padding: 12px 14px;
     border: 1px dashed #9fb3c8;
     border-radius: 8px;
@@ -35,4 +35,9 @@ code {
     background: #e6edf4;
     padding: 1px 6px;
     border-radius: 4px;
+}
+@media (max-width: 767px) {
+    .demo-signin {
+        margin: 18px 0 10px;
+    }
 }

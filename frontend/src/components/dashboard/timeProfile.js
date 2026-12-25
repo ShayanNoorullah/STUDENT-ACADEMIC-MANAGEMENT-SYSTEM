@@ -1,55 +1,31 @@
 import React, { useEffect, useState } from "react";
-// import "./TimeProfile.css";
+
+// Counts down to the next final examination window (mid May or early December).
+function nextFinals(now = new Date()) {
+    const y = now.getFullYear();
+    const dates = [new Date(y, 4, 15), new Date(y, 11, 1), new Date(y + 1, 4, 15)];
+    return dates.find((d) => d > now);
+}
 
 function TimeProfile() {
-  const calculateTimeLeft = () => {
-    let year = new Date().getFullYear();
-    const difference = +new Date(`${year}-05-15`) - +new Date();
-    let timeLeft = {};
+    const [now, setNow] = useState(new Date());
 
-    if (difference > 0) {
-      timeLeft = {
-        D: Math.floor(difference / (1000 * 60 * 60 * 24)),
-        H: Math.floor((difference / (1000 * 60 * 60)) % 24),
-        M: Math.floor((difference / 1000 / 60) % 60),
-        S: Math.floor((difference / 1000) % 60),
-      };
-    }
+    useEffect(() => {
+        const t = setInterval(() => setNow(new Date()), 60000);
+        return () => clearInterval(t);
+    }, []);
 
-    return timeLeft;
-  };
+    const diff = nextFinals(now) - now;
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff / 3600000) % 24);
 
-  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
-  const [year] = useState(new Date().getFullYear());
-
-  useEffect(() => {
-    setTimeout(() => {
-      setTimeLeft(calculateTimeLeft());
-    }, 1000);
-  });
-
-  const timerComponents = [];
-
-  Object.keys(timeLeft).forEach((interval) => {
-    if (!timeLeft[interval]) {
-      return;
-    }
-
-    timerComponents.push(
-      <span>
-        {timeLeft[interval]} {interval}
-        {" : "}
-      </span>
+    return (
+        <div>
+            <h6 className="mb-0">
+                Finals in {days} days {hours} hours
+            </h6>
+        </div>
     );
-  });
-  return (
-    <div>
-      {/* <h2>With React Hooks!</h2> */}
-      <h6>
-        {timerComponents.length ? timerComponents : <span>Time's up!</span>}
-      </h6>
-    </div>
-  );
 }
 
 export default TimeProfile;
