@@ -3,12 +3,13 @@ import axios from "axios";
 import { useForm } from "react-hook-form";
 
 export default function Attendance() {
-    const [loading, setLoading] = useState(false); // ✅ Correctly placed
+    const [loading, setLoading] = useState(false);
     const [attendanceData, setAttendanceData] = useState(null);
     const { register, handleSubmit, watch } = useForm();
 
     const fetchStudentDetails = () => {
-        const enrollment = watch("enrollment");
+        const enrollment = (watch("enrollment") || "").trim();
+        if (!enrollment) return;
         const responseObject = { enrollment: enrollment.toLowerCase() };
 
         setLoading(true); // Optional: show loading state
@@ -32,10 +33,12 @@ export default function Attendance() {
 
     const onSubmit = (data) => {
         const updatedData = attendanceData;
+        if (!updatedData) return;
 
         Object.keys(updatedData.subjects_attend).forEach((i) => {
-            if (data.attendance[i].trim() !== "") {
-                updatedData.subjects_attend[i].daysoutof90 = data.attendance[i];
+            const value = data.attendance && data.attendance[i];
+            if (value && String(value).trim() !== "") {
+                updatedData.subjects_attend[i].daysoutof90 = value;
             }
         });
 
@@ -68,7 +71,7 @@ export default function Attendance() {
                                 id="enrollment"
                                 name="enrollment"
                                 placeholder="IIT20XX001"
-                                {...register("enrollment")} // Updated syntax for react-hook-form v7+
+                                ref={register}
                             />
                         </div>
                         <button
@@ -76,7 +79,9 @@ export default function Attendance() {
                             className="btn btn-warning mx-auto"
                             onClick={fetchStudentDetails}
                         >
-                            {loading ? "Loading..." : "Fetch Student's Attendance"}
+                            {loading
+                                ? "Loading..."
+                                : "Fetch Student's Attendance"}
                         </button>
                         <h5>Courses</h5>
                         {attendanceData?.subjects_attend.map((item, key) => (
@@ -104,7 +109,8 @@ export default function Attendance() {
                                         type="text"
                                         className="form-control"
                                         placeholder={item.daysoutof90}
-                                        {...register(`attendance.${key}`)}
+                                        name={`attendance[${key}]`}
+                                        ref={register}
                                     />
                                 </div>
                             </div>

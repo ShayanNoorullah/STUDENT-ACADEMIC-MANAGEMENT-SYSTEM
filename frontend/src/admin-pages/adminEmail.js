@@ -23,7 +23,7 @@ const AdminEmail = () => {
     })
       .then((res) => res.json())
       .then((data) => {
-        alert("message send");
+        alert("Message sent");
         setMessage("");
         setName("");
         setSubject("");

@@ -49,12 +49,15 @@ const CourseSelection = () => {
 
         const getAvailableCourses = await axios.get(
             "/student/courseregn",
-            headers
+            headers,
         );
         setAvailableCourses(getAvailableCourses.data);
     };
 
-    fetchAllData();
+    useEffect(() => {
+        fetchAllData().catch((err) => console.log(err));
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     //   if (isLoading) {
     //     return <div>Loading...</div>;
@@ -80,7 +83,7 @@ const CourseSelection = () => {
             .then((res) => {
                 if (res.status === 200) {
                     alert(
-                        "You have successfully registered for the upcoming semester!"
+                        "You have successfully registered for the upcoming semester!",
                     );
                     history.push("/student/submitPage");
                 }
@@ -92,7 +95,7 @@ const CourseSelection = () => {
         <div className="course-selection-page">
             <div className="card pt-3 pb-3">
                 <div className="card-body">
-                    <h3>This is the Course Selection Page</h3>
+                    <h3>Course Selection</h3>
                     <h4>Select the courses you wish to opt below.</h4>
                     <br />
 
@@ -125,7 +128,7 @@ const CourseSelection = () => {
                                                         <Checkbox
                                                             name={`${key}`}
                                                             checked={state.checkedItems.get(
-                                                                `${key}`
+                                                                `${key}`,
                                                             )}
                                                             onChange={
                                                                 handleChange

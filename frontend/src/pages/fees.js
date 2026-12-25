@@ -20,7 +20,7 @@ export default function Fees() {
                 setLoading(false);
             })
             .catch((error) => console.log(error));
-    });
+    }, []);
 
     if (isLoading) {
         return (
@@ -42,7 +42,7 @@ export default function Fees() {
                         "auth-token": localStorage.token,
                         "Content-Type": "application/json",
                     },
-                }
+                },
             )
             .then((response) => {
                 setData(response.data);

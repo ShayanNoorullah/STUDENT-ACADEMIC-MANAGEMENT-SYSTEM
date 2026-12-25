@@ -50,7 +50,18 @@ export default function Logs() {
                         return (
                             <tr>
                                 <th scope="row">{key + 1}</th>
-                                <td>{item.createdAt}</td>
+                                <td>
+                                    {new Date(item.createdAt).toLocaleString(
+                                        "en-GB",
+                                        {
+                                            day: "numeric",
+                                            month: "short",
+                                            year: "numeric",
+                                            hour: "2-digit",
+                                            minute: "2-digit",
+                                        },
+                                    )}
+                                </td>
                                 <td>{item.action}</td>
                                 <td>{item.role}</td>
                             </tr>

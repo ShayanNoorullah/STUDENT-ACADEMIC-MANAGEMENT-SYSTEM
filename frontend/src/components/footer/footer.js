@@ -3,14 +3,14 @@ import "./footer.css";
 
 export default function Footer() {
     return (
-        <footer class="mainfooter" role="contentinfo">
-            <div class="footer-middle p-3">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <p class="text-center m-0">
-                                &copy; Copyright 2021 - SAMP. All rights
-                                reserved.
+        <footer className="mainfooter" role="contentinfo">
+            <div className="footer-middle p-3">
+                <div className="container">
+                    <div className="row">
+                        <div className="col-md-12">
+                            <p className="text-center m-0">
+                                &copy; {new Date().getFullYear()} SAMP. All
+                                rights reserved.
                             </p>
                         </div>
                     </div>
