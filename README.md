@@ -4,7 +4,9 @@
 
 ---
 
-<h3 align="center">A student perspective portal to handle university academic affairs .</h3>
+<h3 align="center">A student perspective portal to handle university academic affairs.</h3>
+
+<p align="center"><b>Live demo:</b> <a href="https://samp.shayannoorullah.tech">samp.shayannoorullah.tech</a> (runs in the browser with sample data; use the demo sign-in buttons on the student and admin login pages)</p>
 
 ---
 
